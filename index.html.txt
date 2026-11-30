@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amkoo Zaxoyii | ناوەندی ڕێکخستنی ڕێپۆرت</title>
+  <style>
+    :root {
+      --bg: #070d1a;
+      --card: #111c33;
+      --input: #0a1222;
+      --border: #243656;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #38bdf8;
+      --success: #10b981;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #132342 0%, var(--bg) 60%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 14px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .brand-banner {
+      text-align: center;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.16), rgba(56, 189, 248, 0.08));
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      border-radius: 18px;
+      padding: 22px 18px;
+      margin-bottom: 22px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .brand-name {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #60a5fa, #38bdf8, #a5f3fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .brand-subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .brand-name {
+        font-size: 1.65rem;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    select, input, textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--input);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+    }
+
+    .checklist {
+      background: rgba(10, 18, 34, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .checklist-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+      color: #cbd5e1;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 7px;
+      cursor: pointer;
+    }
+
+    .check-item input {
+      width: auto;
+      accent-color: var(--primary);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button, .link-btn {
+      flex: 1;
+      min-width: 160px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    button:active, .link-btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-copy {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-copy:hover {
+      background: #059669;
+    }
+
+    .link-btn {
+      background: #243656;
+      color: #f8fafc;
+      display: inline-block;
+    }
+
+    .link-btn:hover {
+      background: #334c78;
+    }
+
+    .output-box {
+      margin-top: 20px;
+      background: var(--input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .output-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    pre {
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .footer strong {
+      color: #60a5fa;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="brand-banner">
+      <div class="brand-badge">OFFICIAL REPORT HELPER</div>
+      <div class="brand-name">Amkoo Zaxoyii</div>
+      <p class="brand-subtitle">ئامادەکردنی دەقی فەرمی ڕێپۆرت و ڕێکخستنی بەڵگەکان بۆ TikTok، Instagram، Facebook و Snapchat</p>
+    </header>
+
+    <main class="card">
+      <div class="grid">
+        <div class="form-group">
+          <label for="platform">بەرنامە هەڵبژێرە</label>
+          <select id="platform" onchange="updateOfficialLink()">
+            <option value="TikTok">TikTok</option>
+            <option value="Instagram">Instagram</option>
+            <option value="Facebook">Facebook</option>
+            <option value="Snapchat">Snapchat</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="reason">جۆری پێشێلکاری</label>
+          <select id="reason">
+            <option value="Impersonation / Fake Account">خۆپیشاندان بە کەسێکی تر / ئەکاونتی ساختە</option>
+            <option value="Harassment, Threats, or Bullying">هەڕەشە و ئازاردان</option>
+            <option value="Privacy Violation / Doxxing">بڵاوکردنەوەی زانیاری و وێنەی کەسی</option>
+            <option value="Spam, Scam, or Fraud">سپام و فێڵکردن</option>
+            <option value="Hate Speech or Violence">وتاری ڕق و توندوتیژی</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="username">ناوی ئەکاونت (Username) یان لینکی پڕۆفایل</label>
+        <input id="username" type="text" placeholder="بۆ نموونە: @username یان https://..." />
+      </div>
+
+      <div class="form-group">
+        <label for="notes">وردەکاری و بەڵگەکان (بە کورتی)</label>
+        <textarea id="notes" rows="3" placeholder="بۆ نموونە: ئەم ئەکاونتە وێنە و ناوی منی بەکارهێناوە بەبێ مۆڵەت..."></textarea>
+      </div>
+
+      <div class="checklist">
+        <div class="checklist-title">چێکلیستی پێش ناردنی ڕێپۆرت:</div>
+        <label class="check-item"><input type="checkbox" /> وێنەی شاشە (Screenshot) ی پڕۆفایل و پۆستەکان گیراوە.</label>
+        <label class="check-item"><input type="checkbox" /> لینکی ڕاستەوخۆی ئەکاونتەکە کۆپی کراوە.</label>
+        <label class="check-item"><input type="checkbox" /> دروستترین جۆری پێشێلکاری هەڵبژێردراوە.</label>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn-primary" onclick="generateReport()">دروستکردنی دەقی ڕێپۆرت</button>
+        <button class="btn-copy" id="copyBtn" onclick="copyReport()">کۆپیکردنی دەق</button>
+        <a id="officialLink" class="link-btn" href="https://support.tiktok.com/en/safety-hc/report-a-problem" target="_blank" rel="noopener noreferrer">سەنتەری فەرمی TikTok ↗</a>
+      </div>
+
+      <div class="output-box">
+        <div class="output-header">
+          <span>دەقی ئامادەکراو (ئینگلیزی فەرمی بۆ ناردن)</span>
+        </div>
+        <pre id="output">Click "دروستکردنی دەقی ڕێپۆرت" to generate the report text...</pre>
+      </div>
+    </main>
+
+    <footer class="footer">
+      هاتییە دروستکردن ژ لایێ: <strong>Amkoo Zaxoyii</strong>
+    </footer>
+  </div>
+
+  <script>
+    const officialLinks = {
+      TikTok: {
+        url: "https://support.tiktok.com/en/safety-hc/report-a-problem",
+        label: "سەنتەری فەرمی TikTok ↗"
+      },
+      Instagram: {
+        url: "https://help.instagram.com/372161259539444",
+        label: "سەنتەری فەرمی Instagram ↗"
+      },
+      Facebook: {
+        url: "https://www.facebook.com/help/1380418588640631",
+        label: "سەنتەری فەرمی Facebook ↗"
+      },
+      Snapchat: {
+        url: "https://help.snapchat.com/hc/en-us/articles/7012399221652-How-to-Report-Abuse-on-Snapchat",
+        label: "سەنتەری فەرمی Snapchat ↗"
+      }
+    };
+
+    function updateOfficialLink() {
+      const platform = document.getElementById("platform").value;
+      const linkEl = document.getElementById("officialLink");
+      linkEl.href = officialLinks[platform].url;
+      linkEl.textContent = officialLinks[platform].label;
+    }
+
+    function generateReport() {
+      const platform = document.getElementById("platform").value;
+      const username = document.getElementById("username").value.trim() || "[Account Username / Link]";
+      const reason = document.getElementById("reason").value;
+      const notes = document.getElementById("notes").value.trim() || "This account is violating community guidelines. Please review and take appropriate action.";
+      const date = new Date().toISOString().split("T")[0];
+
+      const reportText = 
+`Platform: ${platform}
+Target Account: ${username}
+Violation Category: ${reason}
+Date: ${date}
+
+Details & Evidence:
+${notes}
+
+Request:
+Please review this account according to ${platform} Community Guidelines and take necessary action.`;
+
+      document.getElementById("output").textContent = reportText;
+    }
+
+    function copyReport() {
+      const text = document.getElementById("output").textContent;
+      if (!text || text.startsWith("Click")) return;
+
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById("copyBtn");
+        const originalText = btn.textContent;
+        btn.textContent = "کۆپی کرا ✓";
+        setTimeout(() => {
+          btn.textContent = originalText;
+        }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
